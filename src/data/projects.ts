@@ -73,7 +73,7 @@ export const PROJECTS: Project[] = [
     kind: 'Meta Ads + contenido',
     accent: 'acid',
     description:
-      'Cerámica hecha a mano con tienda online. Reordené la pauta: menos plata por día, concentrada en pocos videos, y por primera vez una campaña para quienes ya conocían la marca. Armé los videos de las tazas que usamos en los anuncios.',
+      'Cerámica hecha a mano con tienda online. Hice las fotos y los reels de las tazas, y reordené la pauta: menos plata por día, concentrada en pocos videos, y por primera vez una campaña para quienes ya conocían la marca.',
     objective: 'Bajar lo que cuesta en anuncios cada venta de la tienda.',
     highlights: [],
     results: [
@@ -81,32 +81,37 @@ export const PROJECTS: Project[] = [
       { value: 'Doble', label: 'de visitas que terminan comprando' },
       { value: '$9', label: 'en ventas por cada $1 en anuncios' },
     ],
-    images: [],
+    images: [
+      {
+        src: '/projects/albadeco-fotos.webp',
+        alt: 'Alba Deco — fotos de producto de la colección de Navidad',
+      },
+    ],
     videos: [
       {
-        src: '/projects/albadeco-v1.mp4',
-        poster: '/projects/albadeco-v1-poster.jpg',
-        alt: 'Alba Deco — anuncio en video con la variedad de tazas',
+        src: '/projects/albadeco-r1.mp4',
+        poster: '/projects/albadeco-r1-poster.jpg',
+        alt: 'Alba Deco — reel “una taza para cada día de la semana”',
       },
       {
-        src: '/projects/albadeco-v2.mp4',
-        poster: '/projects/albadeco-v2-poster.jpg',
-        alt: 'Alba Deco — anuncio en video “Así nace cada taza”',
+        src: '/projects/albadeco-r2.mp4',
+        poster: '/projects/albadeco-r2-poster.jpg',
+        alt: 'Alba Deco — reel navideño “color al tocar”',
       },
       {
-        src: '/projects/albadeco-v3.mp4',
-        poster: '/projects/albadeco-v3-poster.jpg',
-        alt: 'Alba Deco — video de la taza frutilla',
+        src: '/projects/albadeco-r3.mp4',
+        poster: '/projects/albadeco-r3-poster.jpg',
+        alt: 'Alba Deco — reel “solo necesito mi taza fav”',
       },
       {
-        src: '/projects/albadeco-v4.mp4',
-        poster: '/projects/albadeco-v4-poster.jpg',
-        alt: 'Alba Deco — video de la taza esfera siamés',
+        src: '/projects/albadeco-r4.mp4',
+        poster: '/projects/albadeco-r4-poster.jpg',
+        alt: 'Alba Deco — video de la taza gatito navideño',
       },
       {
-        src: '/projects/albadeco-v5.mp4',
-        poster: '/projects/albadeco-v5-poster.jpg',
-        alt: 'Alba Deco — video de la taza con manija de perro salchicha',
+        src: '/projects/albadeco-r5.mp4',
+        poster: '/projects/albadeco-r5-poster.jpg',
+        alt: 'Alba Deco — video de la taza con sorpresa adentro',
       },
     ],
   },
