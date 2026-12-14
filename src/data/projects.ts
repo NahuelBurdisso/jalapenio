@@ -132,26 +132,34 @@ export const PROJECTS: Project[] = [
     ],
     images: [
       {
-        src: '/projects/berth-1.webp',
-        alt: 'Berth — anuncio de producto de la campaña Coastal Club',
+        src: '/projects/berth-coastal.webp',
+        alt: 'Berth — portada de la campaña The Coastal Club',
         shape: 'tall',
       },
       {
-        src: '/projects/berth-2.webp',
-        alt: 'Berth — placa “la cuenta, nunca” de la campaña Día del Amigo',
+        src: '/projects/berth-vigo.webp',
+        alt: 'Berth — anuncio de producto de The Coastal Club',
         shape: 'tall',
       },
       {
-        src: '/projects/berth-3.webp',
-        alt: 'Berth — placa “La misma prenda, la mitad del precio”',
+        src: '/projects/berth-50.webp',
+        alt: 'Berth — placa “La segunda prenda, al 50%” de Día del Amigo',
         shape: 'tall',
       },
-    ],
-    videos: [
       {
-        src: '/projects/berth-4.mp4',
-        poster: '/projects/berth-4-poster.jpg',
-        alt: 'Berth — historia animada de Día del Amigo',
+        src: '/projects/berth-carta.webp',
+        alt: 'Berth — historia “Querida amiga” de Día del Amigo',
+        shape: 'story',
+      },
+      {
+        src: '/projects/berth-calendario.webp',
+        alt: 'Berth — historia “48 horas de amistad” de Día del Amigo',
+        shape: 'story',
+      },
+      {
+        src: '/projects/berth-chat.webp',
+        alt: 'Berth — historia con el chat entre amigas de Día del Amigo',
+        shape: 'story',
       },
     ],
   },
