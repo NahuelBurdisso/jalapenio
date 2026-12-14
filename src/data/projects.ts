@@ -137,6 +137,21 @@ export const PROJECTS: Project[] = [
         shape: 'tall',
       },
       {
+        src: '/projects/berth-vigo.webp',
+        alt: 'Berth — anuncio de producto de The Coastal Club',
+        shape: 'tall',
+      },
+      {
+        src: '/projects/berth-50.webp',
+        alt: 'Berth — placa “La segunda prenda, al 50%” de Día del Amigo',
+        shape: 'tall',
+      },
+      {
+        src: '/projects/berth-carta.webp',
+        alt: 'Berth — historia “Querida amiga” de Día del Amigo',
+        shape: 'story',
+      },
+      {
         src: '/projects/berth-calendario.webp',
         alt: 'Berth — historia “48 horas de amistad” de Día del Amigo',
         shape: 'story',
