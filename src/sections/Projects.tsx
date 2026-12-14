@@ -13,7 +13,7 @@ const ACCENT: Record<string, { text: string; chip: string; bar: string }> = {
 }
 
 type Media =
-  | { kind: 'img'; src: string; alt: string }
+  | { kind: 'img'; src: string; alt: string; shape?: 'tall' | 'story' }
   | { kind: 'video'; src: string; poster?: string; alt: string }
 
 function Card({ p, i }: { p: Project; i: number }) {
@@ -51,6 +51,20 @@ function Card({ p, i }: { p: Project; i: number }) {
               </span>
               <span className="text-paper/75">{p.objective}</span>
             </p>
+            {p.results && p.results.length > 0 && (
+              <dl className="border-paper/15 mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-5 sm:grid-cols-3">
+                {p.results.map((r) => (
+                  <div key={r.label} className="flex flex-col">
+                    <dt className="text-paper/70 mt-1.5 text-xs leading-snug">
+                      {r.label}
+                    </dt>
+                    <dd className="display text-paper order-first text-2xl leading-none sm:text-3xl">
+                      {r.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
 
           {media.length > 0 && (
@@ -60,9 +74,12 @@ function Card({ p, i }: { p: Project; i: number }) {
                   <figure
                     className={cn(
                       'group/fig ring-paper/15 bg-char absolute top-1/2 left-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-lg p-1 shadow-[0_12px_24px_-10px_rgba(0,0,0,0.7)] ring-1 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-50 hover:shadow-[0_36px_70px_-18px_rgba(0,0,0,0.85)]',
-                      m.kind === 'img'
-                        ? 'hover:h-[14rem] hover:w-[22rem]'
-                        : 'hover:h-[22rem] hover:w-[12.375rem]',
+                      m.kind === 'video' ||
+                        (m.kind === 'img' && m.shape === 'story')
+                        ? 'hover:h-[22rem] hover:w-[12.375rem]'
+                        : m.shape === 'tall'
+                          ? 'hover:h-[21rem] hover:w-[17rem]'
+                          : 'hover:h-[14rem] hover:w-[22rem]',
                     )}
                   >
                     {m.kind === 'img' ? (
