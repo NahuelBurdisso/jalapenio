@@ -96,6 +96,7 @@ function Card({ p, i }: { p: Project; i: number }) {
                       <LazyVideo
                         src={m.src}
                         poster={m.poster}
+                        playOnHover
                         aria-label={m.alt}
                         className="h-full w-full rounded-[5px] object-cover"
                       />

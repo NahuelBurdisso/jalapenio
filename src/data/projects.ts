@@ -73,41 +73,40 @@ export const PROJECTS: Project[] = [
     kind: 'Meta Ads + contenido',
     accent: 'acid',
     description:
-      'Cerámica hecha a mano con tienda online. Reordené la pauta: menos plata por día, concentrada en pocos videos, y por primera vez una campaña para quienes ya conocían la marca. Sumé videos y placas de producto para los anuncios.',
+      'Cerámica hecha a mano con tienda online. Reordené la pauta: menos plata por día, concentrada en pocos videos, y por primera vez una campaña para quienes ya conocían la marca. Armé los videos de las tazas que usamos en los anuncios.',
     objective: 'Bajar lo que cuesta en anuncios cada venta de la tienda.',
     highlights: [],
     results: [
-      { value: '−43%', label: 'de pauta por cada venta' },
-      { value: '2×', label: 'visitas que terminan comprando' },
-      { value: '$9', label: 'vendió la tienda por cada $1 en anuncios' },
+      { value: '−43%', label: 'costo en anuncios de cada venta' },
+      { value: 'Doble', label: 'de visitas que terminan comprando' },
+      { value: '$9', label: 'en ventas por cada $1 en anuncios' },
     ],
-    images: [
-      {
-        src: '/projects/albadeco-1.webp',
-        alt: 'Alba Deco — portada del carrusel “Una taza no es solo una taza”',
-        shape: 'tall',
-      },
-      {
-        src: '/projects/albadeco-2.webp',
-        alt: 'Alba Deco — placa de producto de la taza esfera siamés',
-        shape: 'tall',
-      },
-      {
-        src: '/projects/albadeco-3.webp',
-        alt: 'Alba Deco — placa de producto de la taza manija pato',
-        shape: 'tall',
-      },
-    ],
+    images: [],
     videos: [
       {
-        src: '/projects/albadeco-4.mp4',
-        poster: '/projects/albadeco-4-poster.jpg',
+        src: '/projects/albadeco-v1.mp4',
+        poster: '/projects/albadeco-v1-poster.jpg',
+        alt: 'Alba Deco — anuncio en video con la variedad de tazas',
+      },
+      {
+        src: '/projects/albadeco-v2.mp4',
+        poster: '/projects/albadeco-v2-poster.jpg',
         alt: 'Alba Deco — anuncio en video “Así nace cada taza”',
       },
       {
-        src: '/projects/albadeco-5.mp4',
-        poster: '/projects/albadeco-5-poster.jpg',
-        alt: 'Alba Deco — anuncio en video de variedad de tazas',
+        src: '/projects/albadeco-v3.mp4',
+        poster: '/projects/albadeco-v3-poster.jpg',
+        alt: 'Alba Deco — video de la taza frutilla',
+      },
+      {
+        src: '/projects/albadeco-v4.mp4',
+        poster: '/projects/albadeco-v4-poster.jpg',
+        alt: 'Alba Deco — video de la taza esfera siamés',
+      },
+      {
+        src: '/projects/albadeco-v5.mp4',
+        poster: '/projects/albadeco-v5-poster.jpg',
+        alt: 'Alba Deco — video de la taza con manija de perro salchicha',
       },
     ],
   },
@@ -122,9 +121,9 @@ export const PROJECTS: Project[] = [
     objective: 'Convertir las visitas de Instagram en ventas de la tienda.',
     highlights: [],
     results: [
-      { value: '2,42×', label: 'volvió por cada peso invertido' },
+      { value: '$2,42', label: 'en ventas por cada $1 en anuncios' },
       { value: '−50%', label: 'costo de cada visita a la tienda' },
-      { value: '+83%', label: 'clics en los anuncios' },
+      { value: '+83%', label: 'más clics en los anuncios' },
     ],
     images: [
       {

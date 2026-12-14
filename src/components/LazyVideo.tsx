@@ -12,12 +12,15 @@ export function LazyVideo({
   src,
   poster,
   className,
+  playOnHover = false,
   'aria-label': ariaLabel,
   'aria-hidden': ariaHidden,
 }: {
   src: string
   poster?: string
   className?: string
+  /** With a mouse: stay on the poster and play only while hovered. Touch keeps autoplay-on-visible. */
+  playOnHover?: boolean
   'aria-label'?: string
   'aria-hidden'?: boolean
 }) {
@@ -26,11 +29,13 @@ export function LazyVideo({
   useEffect(() => {
     const v = ref.current
     if (!v) return
+    const hoverOnly = playOnHover && window.matchMedia('(hover: hover)').matches
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
             setActivated(true)
+            if (hoverOnly) continue
             v.preload = 'auto'
             void v.play().catch(() => {})
           } else {
@@ -41,8 +46,21 @@ export function LazyVideo({
       { rootMargin: '200px 0px' },
     )
     io.observe(v)
-    return () => io.disconnect()
-  }, [])
+    const enter = () => {
+      v.preload = 'auto'
+      void v.play().catch(() => {})
+    }
+    const leave = () => v.pause()
+    if (hoverOnly) {
+      v.addEventListener('mouseenter', enter)
+      v.addEventListener('mouseleave', leave)
+    }
+    return () => {
+      io.disconnect()
+      v.removeEventListener('mouseenter', enter)
+      v.removeEventListener('mouseleave', leave)
+    }
+  }, [playOnHover])
   return (
     <video
       ref={ref}
