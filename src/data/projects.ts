@@ -55,12 +55,12 @@ export const PROJECTS: Project[] = [
     ],
     videos: [
       {
-        src: '/projects/complejosol-4.mp4',
+        src: '/projects/complejosol-4-v2.mp4',
         poster: '/projects/complejosol-4-poster.jpg',
         alt: 'Complejo Sol — reel “Vos solo llegás”',
       },
       {
-        src: '/projects/complejosol-5.mp4',
+        src: '/projects/complejosol-5-v2.mp4',
         poster: '/projects/complejosol-5-poster.jpg',
         alt: 'Complejo Sol — reel “Vos y yo acá”',
       },
@@ -231,7 +231,7 @@ export const PROJECTS: Project[] = [
     ],
     videos: [
       {
-        src: '/projects/marea-2.mp4',
+        src: '/projects/marea-2-v2.mp4',
         poster: '/projects/marea-2-poster.jpg',
         alt: 'Marea — reel del desfile',
       },
