@@ -164,6 +164,13 @@ html.lenis body {
 }
 
 /* Page-wide stage reflectors (set by <Reflectors/>) */
+/* Off on touch screens and small viewports: the fixed blended layer with two
+   animated 100px blurs repaints on every scroll frame and freezes phones. */
+@media (hover: none), (max-width: 767px) {
+  .reflectors {
+    display: none;
+  }
+}
 .reflector {
   position: absolute;
   bottom: -45vh;
