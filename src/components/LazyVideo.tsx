@@ -20,6 +20,7 @@ export function LazyVideo({
   poster,
   className,
   playOnHover = false,
+  onPlayingChange,
   'aria-label': ariaLabel,
   'aria-hidden': ariaHidden,
 }: {
@@ -28,6 +29,8 @@ export function LazyVideo({
   className?: string
   /** Stay on the poster; play on hover (mouse) or on tap (touch). */
   playOnHover?: boolean
+  /** Called when the video starts or stops playing. */
+  onPlayingChange?: (playing: boolean) => void
   'aria-label'?: string
   'aria-hidden'?: boolean
 }) {
@@ -35,6 +38,10 @@ export function LazyVideo({
   const [activated, setActivated] = useState(false)
   const [tapMode, setTapMode] = useState(false)
   const [playing, setPlaying] = useState(false)
+  const onChange = useRef(onPlayingChange)
+  useEffect(() => {
+    onChange.current = onPlayingChange
+  })
 
   useEffect(() => {
     const v = ref.current
@@ -75,8 +82,14 @@ export function LazyVideo({
     const stopIfOther = (e: Event) => {
       if ((e as CustomEvent).detail !== v) v.pause()
     }
-    const onPlay = () => setPlaying(true)
-    const onPause = () => setPlaying(false)
+    const onPlay = () => {
+      setPlaying(true)
+      onChange.current?.(true)
+    }
+    const onPause = () => {
+      setPlaying(false)
+      onChange.current?.(false)
+    }
 
     v.addEventListener('play', onPlay)
     v.addEventListener('pause', onPause)

@@ -315,3 +315,19 @@ button:focus-visible {
   background: #1e1d1c;
   text-align: center;
 }
+
+/* phone mosaic: piece lifting to its real size */
+@keyframes mosaic-pop {
+  from {
+    opacity: 0.4;
+    scale: 0.6;
+  }
+}
+.mosaic-pop {
+  animation: mosaic-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mosaic-pop {
+    animation: none;
+  }
+}

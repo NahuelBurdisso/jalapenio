@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Reveal } from '@/components/Reveal'
 import { Star } from '@/components/Star'
 import { Marquee } from '@/components/Marquee'
@@ -15,6 +16,106 @@ const ACCENT: Record<string, { text: string; chip: string; bar: string }> = {
 type Media =
   | { kind: 'img'; src: string; alt: string; shape?: 'tall' | 'story' }
   | { kind: 'video'; src: string; poster?: string; alt: string }
+
+/**
+ * Phone gallery: a mosaic (first piece 2×2, the rest small) instead of a tall
+ * stack. Tapping a piece lifts it over the mosaic at its real proportions —
+ * not fullscreen — and, for reels, plays it. Tap again or outside to close.
+ */
+function MobileMosaic({ media }: { media: Media[] }) {
+  const [open, setOpen] = useState<string | null>(null)
+  const root = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const close = (e: PointerEvent) => {
+      if (root.current?.contains(e.target as Node)) return
+      document.dispatchEvent(
+        new CustomEvent('lazyvideo:play', { detail: null }),
+      )
+      setOpen(null)
+    }
+    document.addEventListener('pointerdown', close)
+    return () => document.removeEventListener('pointerdown', close)
+  }, [open])
+
+  return (
+    <div ref={root} className="relative grid grid-cols-3 gap-2 sm:hidden">
+      {media.map((m, i) => {
+        const isOpen = open === m.src
+        const vertical = m.kind === 'video' || m.shape === 'story'
+        return (
+          <div
+            key={m.src}
+            className={cn(
+              i === 0
+                ? 'col-span-2 row-span-2 aspect-square'
+                : media.length % 3 === 2 && i === media.length - 1
+                  ? 'col-span-2 aspect-[2.09/1]'
+                  : 'aspect-square',
+            )}
+          >
+            <figure
+              className={cn(
+                'ring-paper/15 bg-char overflow-hidden rounded-lg p-1 ring-1',
+                isOpen
+                  ? cn(
+                      'mosaic-pop absolute left-1/2 z-40 -translate-x-1/2 shadow-[0_36px_70px_-18px_rgba(0,0,0,0.85)]',
+                      vertical
+                        ? 'bottom-0 w-[66%]'
+                        : m.shape === 'tall'
+                          ? 'bottom-0 w-[86%]'
+                          : 'top-1/2 w-full -translate-y-1/2',
+                    )
+                  : 'relative h-full w-full',
+              )}
+            >
+              {m.kind === 'img' ? (
+                <button
+                  type="button"
+                  aria-label={isOpen ? 'Achicar imagen' : 'Agrandar imagen'}
+                  aria-expanded={isOpen}
+                  onClick={() => {
+                    document.dispatchEvent(
+                      new CustomEvent('lazyvideo:play', { detail: null }),
+                    )
+                    setOpen(isOpen ? null : m.src)
+                  }}
+                  className="block h-full w-full"
+                >
+                  <img
+                    src={m.src}
+                    alt={m.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className={cn(
+                      'w-full rounded-[5px]',
+                      isOpen ? 'h-auto' : 'h-full object-cover',
+                    )}
+                  />
+                </button>
+              ) : (
+                <LazyVideo
+                  src={m.src}
+                  poster={m.poster}
+                  playOnHover
+                  onPlayingChange={(playing) =>
+                    setOpen((o) => (playing ? m.src : o === m.src ? null : o))
+                  }
+                  aria-label={m.alt}
+                  className={cn(
+                    'block w-full rounded-[5px]',
+                    isOpen ? 'aspect-[9/16] h-auto' : 'h-full object-cover',
+                  )}
+                />
+              )}
+            </figure>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
 
 function Card({ p, i }: { p: Project; i: number }) {
   const a = ACCENT[p.accent] ?? ACCENT.ember
@@ -67,8 +168,9 @@ function Card({ p, i }: { p: Project; i: number }) {
             )}
           </div>
 
+          {media.length > 0 && <MobileMosaic media={media} />}
           {media.length > 0 && (
-            <div className="mt-8 flex flex-1 flex-wrap items-center justify-center gap-3 lg:mt-0 lg:max-w-[30rem]">
+            <div className="mt-8 hidden flex-1 flex-wrap items-center justify-center gap-3 sm:flex lg:mt-0 lg:max-w-[30rem]">
               {media.map((m) => (
                 <div key={m.src} className="relative h-36 w-36 shrink-0">
                   <figure
