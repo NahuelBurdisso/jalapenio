@@ -2,7 +2,8 @@ import { useEffect } from 'react'
 import Lenis from 'lenis'
 
 /**
- * Mount Lenis smooth-scroll, RAF-driven. Disabled under reduced-motion.
+ * Mount Lenis smooth-scroll, RAF-driven. Disabled under reduced-motion and
+ * on touch screens.
  * Mounted once via the SmoothScroll island in src/pages/index.astro.
  */
 export function useLenis() {
@@ -11,6 +12,8 @@ export function useLenis() {
       '(prefers-reduced-motion: reduce)',
     ).matches
     if (prefersReduced) return
+    // Touch screens scroll natively; skip the per-frame loop there.
+    if (window.matchMedia('(hover: none)').matches) return
 
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true })
 
